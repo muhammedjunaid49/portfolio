@@ -1,0 +1,701 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammed Junaid </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+  scroll-behavior:smooth;
+}
+
+
+nav{
+  position:sticky;
+  top:0;
+  background:#020617;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 10%;
+  z-index:1000;
+}
+
+.logo{ color:#22c55e; font-weight:600; }
+
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  position:relative;
+}
+
+nav a::after{
+  content:'';
+  width:0%;
+  height:2px;
+  background:#22c55e;
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  transition:.3s;
+}
+
+nav a:hover::after{ width:100%; }
+
+.hero{
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:fadeIn 1.2s ease;
+}
+
+.hero img{
+  
+ width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: contain;  
+  background: rgb(162, 163, 165);
+
+
+}
+
+.typing{
+  color:#22c55e;
+  margin-top:8px;
+}
+
+
+.cert-section {
+  padding: 80px 10%;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+
+.cert-section h2 {
+  margin-bottom: 40px;
+}
+
+.cert-list {
+  max-width: 600px;
+  margin: auto;
+}
+
+.cert-item {
+  background: #1e293b;
+  padding: 18px 20px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.cert-item:hover {
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 0 20px #22c55e;
+}
+
+.cert-item h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.cert-item p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+section{
+  padding:90px 10%;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+
+.about{
+  max-width:700px;
+  margin:auto;
+  text-align:justify;
+  color:#cbd5f5;
+  line-height:1.7;
+  
+}
+
+
+.skill-card {
+  background: #020617;
+  padding: 25px;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.skill-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 20px #22c55e;
+}
+
+.skill-card:hover img {
+  transform: scale(1.15);
+}
+
+.skill-card p {
+  color: #cbd5f5;
+  margin: 0;
+}
+
+.education {
+  padding: 80px 10%;
+  background: #0f172a;
+  color: white;
+}
+
+.education h2 {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.timeline {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+}
+
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  width: 2px;
+  height: 100%;
+  background: #38bdf8;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 60px;
+  margin-bottom: 40px;
+}
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  background-color: #28a745;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.btn:hover {
+  background-color: #218838;
+}
+.timeline-dot {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  background: #38bdf8;
+  border-radius: 50%;
+}
+
+.timeline-content h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.timeline-content p {
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+.timeline-content span {
+  font-size: 14px;
+  color: #38bdf8;
+}
+
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#020617;
+  padding:20px;
+  border-radius:14px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 20px #22c55e;
+}
+
+.card p{
+  color:#cbd5f5;
+  margin:10px 0;
+}
+
+.contact-wrapper {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-bottom: 40px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+
+.contact-info {
+  background: #020617;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.contact-info a {
+  color: #22c55e;
+  text-decoration: none;
+}
+
+.contact-info p {
+  margin-bottom: 15px;
+  color: #cbd5f5;
+}
+
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #020617;
+  color: white;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: none;
+}
+
+.contact-form button {
+  background: #22c55e;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #16a34a;
+  transform: translateY(-2px);
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#020617;
+  margin-top:50px;
+}
+
+
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:25px;
+  max-width:600px;
+  margin:auto;
+}
+
+.tool-card{
+  background:#020617;
+  padding:25px;
+  border-radius:14px;
+  text-align:center;
+  height:150px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+.tool-card img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.tool-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 20px #22c55e;
+}
+.contact-section {
+  padding: 70px 10%;
+  background: #0f172a;
+  color: white;
+  text-align: left;
+}
+
+.contact-section h2 {
+  font-size: 2.2rem;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.contact-box {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.contact-box a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Muhammed Junaid</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#certificates">certificates</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+  </div>
+</nav>
+
+
+<div class="hero">
+    <img src="{% static 'img/junaid.jpg' %}" alt="Junaid">
+  <h1>Muhammed Junaid</h1>
+  <p class="hero-role">Python Full Stack Developer </p>
+</div>
+
+
+<section id="about">
+  <h2 class="title">About Me</h2>
+  <p class="about">
+    I am Muhammed Junaid, a dedicated BCA student and aspiring full-stack developer
+     with a strong foundation in Python and Django. I specialize in building modern,
+      user-friendly web applications and enjoy turning ideas into practical digital 
+      solutions. My experience includes developing real-world projects such as 
+      eCommerce platforms, API-based applications, and responsive developer 
+      portfolios. Through these projects, I have gained hands-on skills in backend
+       development, frontend integration, and database management.
+  </p>
+</section>
+
+<section id="education" class="education">
+  <h2>Education</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>BCA (Bachelor of Computer Applications)</h3>
+        <p>Amrita Viswa Vidyapeetham University</p>
+        <span>2025 - Present</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Fitter</h3>
+        <p>Govt ITI Kalamassery</p>
+        <span>2020 - 2022</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Higher Secondary</h3>
+        <p>Govt HSS Kuttamassery</p>
+        <p>Computer Science</p>
+        
+        <span>2020</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>SSLC</h3>
+        <p>Jayakeralam HSS Pulluvazhy</p>
+        <span>2018</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="certificates" class="cert-section">
+  <h2>Certificates</h2>
+
+  <div class="cert-list">
+
+   
+
+    <div class="cert-item">
+      <h3>Python Full Stack Development</h3>
+      <p>Arcraft Infotech • 2026</p>
+    </div>
+     <div class="cert-item">
+      <h3>Python And Django</h3>
+      <p>Avodha • 2025</p>
+    </div>
+
+
+  </div>
+</section>
+
+<section id="skills" class="py-5">
+  <div class="container text-center">
+    <h2 class="title mb-5">Skills</h2>
+
+    <div class="row justify-content-center">
+
+  
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
+          <p>Python</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg">
+          <p>Django</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+          <p>HTML</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+          <p>CSS</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+          <p>JavaScript</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg">
+          <p>PostgreSQL</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg">
+          <p>MySQL</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+  <div class="skill-card">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg">
+    <p>FastAPI</p>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section id="tools">
+  <h2 class="title">Tools  Used</h2>
+
+  <div class="tools-grid">
+
+    <div class="tool-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg">
+      <p>VS Code</p>
+    </div>
+
+    <div class="tool-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pycharm/pycharm-original.svg">
+      <p>PyCharm</p>
+    </div>
+    <div class="tool-card">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+  <p>GitHub</p>
+</div>
+
+
+  </div>
+</section>
+
+
+
+<section id="projects">
+  <h2 class="title">Projects</h2>
+
+  <div class="projects">
+    <div class="card">
+  <h3>Grocery Stores</h3>
+  <p>Django-based eCommerce website with admin dashboard and product management.</p>
+
+ 
+</div>
+
+    <div class="card">
+      <h3>Weather API App</h3>
+      <p>Python weather application using live APIs and JSON data handling.</p>
+    </div>
+
+    <div class="card">
+      <h3>Developer Portfolio</h3>
+      <p>Modern animated portfolio with smooth transitions and responsive design.</p>
+    </div>
+  </div>
+</section>
+<section id="contact" class="contact-wrapper">
+  <h2>Contact Me</h2>
+  <p class="subtitle">Let's connect </p>
+
+  <div class="contact-grid">
+
+    
+    <div class="contact-info">
+      <p>📧 Email: 
+        <a href="mailto:junaidmuhammed292@gmail.com">
+          junaidmuhammed292@gmail.com
+        </a>
+      </p>
+
+      <p>📞 Phone: 
+        <a href="tel:+917994187235">+91 7994187235</a>
+      </p>
+
+      <p>💻 GitHub: 
+        <a href="https://github.com/muhammedjunaid49" target="_blank">
+          muhammedjunaid49
+        </a>
+      </p>
+
+      <p>📍 Perumbavoor, Kerala, India</p>
+    </div>
+
+    
+    <form method="POST" class="contact-form">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Your message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+</section>
+
+
+
+<footer>
+  © 2026 Muhammed Junaid
+</footer>
+
+
+<script>
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
